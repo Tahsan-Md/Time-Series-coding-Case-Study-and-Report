@@ -1,0 +1,83 @@
+{
+  "design": {
+    "target": "Global_active_power",
+    "frequency": "hourly mean",
+    "horizon_hours": 24,
+    "train": [
+      "2006-12-16 17:00:00",
+      "2010-11-11 23:00:00"
+    ],
+    "validation": [
+      "2010-10-29 00:00:00",
+      "2010-11-11 23:00:00"
+    ],
+    "test": [
+      "2010-11-12 00:00:00",
+      "2010-11-25 23:00:00"
+    ],
+    "n_origins": 14,
+    "mase_scale_kW": 0.6391898848393426,
+    "imputed_hours_total": 431,
+    "imputed_hours_in_test": 0
+  },
+  "strongest_benchmark": "seasonal_naive_weekly",
+  "sarima": {
+    "sarima": {
+      "order": [
+        5,
+        0,
+        6
+      ],
+      "seasonal_order": [
+        1,
+        1,
+        2,
+        24
+      ],
+      "aic": 2049.328621063158,
+      "ljung_box_p_lag24": 0.48211321069491186
+    },
+    "sarimax_calendar": {
+      "exog": [
+        "week_sin_1",
+        "week_cos_1",
+        "week_sin_2",
+        "week_cos_2",
+        "week_sin_3",
+        "week_cos_3",
+        "is_weekend"
+      ],
+      "aic": 2059.831301183901
+    },
+    "sarimax_measured": {
+      "exog": [
+        "Global_reactive_power",
+        "Voltage"
+      ],
+      "aic": 1683.9105048237818,
+      "params": {
+        "Global_reactive_power": 1.7488424333428034,
+        "Voltage": -0.17473559263963329
+      }
+    },
+    "sarimax_with_intensity": {
+      "aic": -5859.506091962998,
+      "params": {
+        "Global_reactive_power": -0.20127888270970207,
+        "Voltage": 0.004540574210848153,
+        "Global_intensity": 0.24132371378199144
+      }
+    }
+  },
+  "feature_model": {
+    "selected_feature_set": "+origin_state",
+    "n_trees": 71
+  },
+  "timings_seconds": {
+    "data_and_eda": 40.86281609535217,
+    "benchmarks": 0.061597347259521484,
+    "sarima": 1563.3235518932343,
+    "feature_model": 26.47083830833435,
+    "foundation_model": 27.973626136779785
+  }
+}

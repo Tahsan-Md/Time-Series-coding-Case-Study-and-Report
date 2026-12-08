@@ -1,0 +1,6 @@
+series,n,ADF_stat,ADF_p,ADF_lags,KPSS_stat,KPSS_p,ADF_says,KPSS_says
+Original (hourly),34567,-14.270717943721861,1.3758235400227476e-26,51,1.2482750662407944,0.01,stationary,non-stationary
+First difference (d=1),34566,-43.022534389141754,0.0,49,0.023350348004648202,0.1,stationary,stationary
+"Seasonal difference (D=1, s=24)",34543,-41.46255026540864,0.0,48,0.007909283248789326,0.1,stationary,stationary
+First + seasonal difference,34542,-44.82426127189623,0.0,52,0.05349281826798507,0.1,stationary,stationary
+Daily mean series,1441,-3.652675983313565,0.004830252881864961,22,0.22952037556927926,0.1,stationary,stationary
